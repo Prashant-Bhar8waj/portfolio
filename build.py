@@ -144,6 +144,8 @@ def page(file, title, body, banner=False):
                    for (f, label), col in zip(PAGES, TAB_COLOURS))
     top = ('<img class="banner" src="img/banner.svg" alt="Prashant Bhardwaj, computer vision for industrial inspection">'
            if banner else "")
+    # the banner on the about page already has my name, so it is not written a second time above it
+    name = "<span></span>" if banner else f'<a class="name" href="index.html">{hw("Prashant Bhardwaj", 38)}</a>'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -156,7 +158,7 @@ def page(file, title, body, banner=False):
 <body>
 <div id="desk">
 <header>
-<a class="name" href="index.html">{hw("Prashant Bhardwaj", 38)}</a>
+{name}
 <p class="links"><a href="{GITHUB}">github</a> <a href="{LINKEDIN}">linkedin</a> <a href="mailto:{EMAIL}">email</a></p>
 </header>
 <nav>{tabs}</nav>
@@ -220,6 +222,20 @@ course my team built a small robot that moves a plant along a rail to the bright
 this site use that font. A few drawings are on the <a href="notes.html">notes</a> page.</li>
 <li>I speak Hindi and English. My German is at A2/B1 and I use it every day.</li>
 </ul>
+{h2("things that went wrong")}
+<p>Not everything worked the first time. A few examples:</p>
+<ul class="facts">
+<li>My calibration code once returned a focal length of 8800 px for a camera that has 800. One check on the
+starting values was too loose, and one run out of thirty slipped through it.</li>
+<li>My inspection agent got 32 of 60 requests right in its first full run. The model had the right answers. My
+own parser threw them away because a closing tag was missing. After the fix it got 59.</li>
+<li>The same model, asked for a verdict without help, made up its own rule: "any defect with a score above 0.9
+counts as a critical defect". Nobody had told it that.</li>
+<li>I quantised a detector to 8 bits to make it faster. On a Xeon server it became twice as fast. On my MacBook
+it became slower.</li>
+<li>My handwritten t is so short that I had to stretch it by 18% for the headings on this site.</li>
+</ul>
+
 <div class="sticky">
 {hw("looking for a job", 23)}
 {hw("or a PhD position", 23)}
