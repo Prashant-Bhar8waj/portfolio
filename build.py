@@ -481,7 +481,7 @@ def copy_images():
     img = OUT / "img"
     img.mkdir(parents=True, exist_ok=True)
     plain = {
-        "banner.svg": PROJECTS / "linkedin/banner.svg",
+        "banner.svg": PROJECTS / "linkedin/banner_moving.svg",
         "stereo_cloud.gif": PROJECTS / "stereo-sgm-pick/docs/figures/cloud_storage.gif",
         "edge_detections.gif": PROJECTS / "edge-defect-detector/docs/figures/detections.gif",
         "edge_tradeoff.png": PROJECTS / "edge-defect-detector/docs/figures/tradeoff.png",
